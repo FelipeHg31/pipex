@@ -6,7 +6,7 @@
 /*   By: juan-her <juan-her@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/26 00:54:05 by juan-her          #+#    #+#             */
-/*   Updated: 2025/11/26 18:38:10 by juan-her         ###   ########.fr       */
+/*   Updated: 2025/11/28 16:00:12 by juan-her         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,8 +44,8 @@ static char	*ft_find_path(char *cmd, char **env)
 	if (!env[i])
 		ft_error();
 	paths = ft_split(env[i] + 5, ':');
-	i = 0;
-	while (paths[i])
+	i = -1;
+	while (paths[++i])
 	{
 		url_path = ft_strjoin(paths[i], "/");
 		path = ft_strjoin(url_path, cmd);
@@ -55,11 +55,9 @@ static char	*ft_find_path(char *cmd, char **env)
 			ft_free_split(paths);
 			return (path);
 		}
-		i++;
+		free(path);
 	}
-	i = -1;
-	ft_free_split(paths);
-	return (0);
+	return (ft_free_split(paths), NULL);
 }
 
 void	ft_execute(char *str, char **env)
@@ -81,10 +79,8 @@ void	ft_execute(char *str, char **env)
 		ft_free_split(cmd);
 		ft_error();
 	}
-	if (execve(path, cmd, env) == -1)
-	{
-		free(path);
-		ft_free_split(cmd);
-		ft_error();
-	}
+	execve(path, cmd, env);
+	free(path);
+	ft_free_split(cmd);
+	ft_error();
 }

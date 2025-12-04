@@ -6,7 +6,7 @@
 /*   By: juan-her <juan-her@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 19:35:15 by juan-her          #+#    #+#             */
-/*   Updated: 2025/10/09 22:37:55 by juan-her         ###   ########.fr       */
+/*   Updated: 2025/11/28 16:01:35 by juan-her         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,14 +33,4 @@ void	ft_putnbr_fd(int n, int fd)
 		ft_putnbr_fd((nb / 10), fd);
 		ft_putnbr_fd((nb % 10), fd);
 	}
-}
-
-#include <fcntl.h>
-
-int main()
-{
-	int	fd = open("txt.txt", O_WRONLY);
-
-	ft_putnbr_fd(-5545, fd);
-	return (0);
 }
